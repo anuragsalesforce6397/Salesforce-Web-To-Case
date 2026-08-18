@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit a Support Case</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #172b4d;
+            padding: 40px 20px;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.10);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+            background: #e8f3ff;
+            color: #0176d3;
+
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+            color: #172b4d;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #6b7280;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+
+            color: #172b4d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+
+            background: #ffffff;
+            color: #172b4d;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+
+            outline: none;
+
+            transition:
+                border-color 0.2s,
+                box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #0176d3;
+            box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.12);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 5px;
+
+            padding: 14px 20px;
+
+            border: none;
+            border-radius: 7px;
+
+            background: #0176d3;
+            color: #ffffff;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s,
+                transform 0.1s;
+        }
+
+        .submit-button:hover {
+            background: #0b5cab;
+        }
+
+        .submit-button:active {
+            transform: translateY(1px);
+        }
+
+        .form-note {
+            margin-top: 18px;
+
+            text-align: center;
+
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .form-card {
+                padding: 28px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <div class="form-card">
+
+            <div class="header">
+
+                <div class="header-icon">
+                    ?
+                </div>
+
+                <h1>Submit a Support Case</h1>
+
+                <p class="subtitle">
+                    Please provide the details below and our support team
+                    will review your request.
+                </p>
+
+            </div>
+
+
+            <!-- Salesforce Web-to-Case -->
+            <form
+                action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8&orgId=00DgL00000ZIiRR"
+                method="POST"
+            >
+
+                <!-- Salesforce Organization ID -->
+                <input
+                    type="hidden"
+                    name="orgid"
+                    value="00DgL00000ZIiRR"
+                >
+
+                <!--
+                    IMPORTANT:
+                    Replace this URL with the PUBLIC URL of your
+                    success page.
+                -->
+                <input
+                    type="hidden"
+                    name="retURL"
+                    value="https://yourdomain.com/case-success.html"
+                >
+
+
+                <!-- Status + Priority -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="status">
+                            Status <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="status"
+                            name="status"
+                            required
+                            oninvalid="this.setCustomValidity('Please select the status')"
+                            onchange="this.setCustomValidity('')"
+                        >
+                            <option value="">-- Select Status --</option>
+                            <option value="New">New</option>
+                            <option value="In-Progress">In-Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="priority">
+                            Priority <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="priority"
+                            name="priority"
+                            required
+                            oninvalid="this.setCustomValidity('Please select the priority')"
+                            onchange="this.setCustomValidity('')"
+                        >
+                            <option value="">-- Select Priority --</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Subject -->
+                <div class="form-group">
+
+                    <label for="subject">
+                        Subject <span class="required">*</span>
+                    </label>
+
+                    <input
+                        id="subject"
+                        maxlength="80"
+                        name="subject"
+                        type="text"
+                        placeholder="Enter your case subject"
+                        required
+                        oninvalid="this.setCustomValidity('Please fill the subject field')"
+                        oninput="this.setCustomValidity('')"
+                    >
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email <span class="required">*</span>
+                    </label>
+
+                    <input
+                        id="email"
+                        maxlength="80"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        required
+                        oninvalid="this.setCustomValidity(this.value ? 'Please enter a valid email address' : 'Please fill the email field')"
+                        oninput="this.setCustomValidity('')"
+                    >
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="form-group">
+
+                    <label for="description">
+                        Description <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Please describe your issue or request..."
+                        required
+                        oninvalid="this.setCustomValidity('Please fill the description field')"
+                        oninput="this.setCustomValidity('')"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    name="submit"
+                    class="submit-button"
+                >
+                    Submit Case
+                </button>
+
+
+                <p class="form-note">
+                    Fields marked with <span class="required">*</span> are required.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+```
